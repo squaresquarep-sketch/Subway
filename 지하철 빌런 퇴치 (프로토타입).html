@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지하철 빌런 퇴치 (프로토타입)</title>
+<style>
+:root{color-scheme:dark;--fg:#f2f4f8;--pan:rgba(14,17,24,.88);--line:rgba(255,255,255,.18);--hot:#ff5a5f;--ok:#3ddc97;--l4:#1ca5d9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#10131a;color:var(--fg);font:16px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;user-select:none}
+canvas{position:fixed;inset:0}
+#hud{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:grid;gap:6px;max-width:520px;margin:auto;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 14px;z-index:5}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bar{flex:1;height:14px;border-radius:7px;background:#2a3040;overflow:hidden}
+#sb{display:block;height:100%;width:0}
+.mk{position:fixed;transform:translate(-50%,-50%);font-size:32px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,90,95,.92);cursor:pointer;z-index:4;animation:pl .7s infinite alternate;box-shadow:0 0 0 3px #fff}
+@keyframes pl{to{transform:translate(-50%,-50%) scale(1.14)}}
+.ar{position:fixed;top:45%;z-index:4;font-weight:700;background:var(--hot);padding:8px 12px;border-radius:10px;animation:bl .6s infinite alternate}
+@keyframes bl{to{opacity:.45}}
+#aL{left:8px}#aR{right:8px}
+#mini{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92vw,520px);background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 18px;text-align:center;z-index:6}
+#mini h3{margin:0 0 2px}#mini p{margin:0 0 8px;opacity:.8;font-size:14px}
+.big{font-size:34px;letter-spacing:.2em;font-weight:800}
+.big u{color:var(--ok);text-decoration:none}
+#tg{position:fixed;inset:0;pointer-events:none;z-index:5}
+.ft{position:absolute;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:42px;background:rgba(255,255,255,.15);border:2px dashed #fff;pointer-events:auto;cursor:pointer;transform:translate(-50%,-50%)}
+#bn{position:fixed;top:calc(112px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:7;background:#ffd23f;color:#222;font-weight:800;padding:8px 16px;border-radius:999px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#scr{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(10,12,18,.74);text-align:center;padding:16px}
+#scr>div{max-width:520px}
+h1{margin:0 0 6px;font-size:30px}
+button{font:inherit;color:inherit;background:#1d2b44;border:1px solid var(--l4);border-radius:12px;padding:10px 18px;margin:5px;cursor:pointer;line-height:1.3}
+button:hover:not(:disabled){background:#27406a}
+button:focus-visible{outline:3px solid #fff}
+button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+button small{display:block;opacity:.7;font-size:12px}
+</style>
+</head>
+<body>
+<div id="hud" hidden>
+  <div class="row"><span>😰 스트레스</span><div class="bar"><i id="sb"></i></div><b id="sv">0%</b></div>
+  <div class="row"><span id="tm"></span><span id="dn"></span></div>
+</div>
+<div id="mark"></div><div id="tg"></div>
+<div id="aL" class="ar" hidden>◀ 빌런!</div><div id="aR" class="ar" hidden>빌런! ▶</div>
+<div id="bn" hidden></div>
+<div id="mini" hidden><h3 id="mt"></h3><p id="mp"></p><div id="mb"></div></div>
+<div id="scr"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const MODES={
+  easy:{n:'이지',time:45,total:5,sim:1,rate:4},
+  normal:{n:'노멀',time:90,total:9,sim:2,rate:3.5},
+  hard:{n:'하드',time:120,total:14,sim:3,rate:3}
+};
+const TYPES={leg:{e:'🦵',n:'쩍벌 빌런'},call:{e:'📞',n:'큰 소리 통화 빌런'},prio:{e:'🤰',n:'임산부석 빌런'}};
+const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+let AC;
+function beep(f=520,d=.08,type='square'){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+
+/* ---------- 3D 장면 ---------- */
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setSize(innerWidth,innerHeight);R.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.prepend(R.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x10131a);
+const cam=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,50);cam.position.set(0,1.45,0);
+const amb=new THREE.AmbientLight(0xffffff,.75),pl=new THREE.PointLight(0xffffff,.6);pl.position.set(0,2.6,0);sc.add(amb,pl);
+const box=(w,h,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);sc.add(m);return m};
+box(6,.1,18,0x59606b,0,0,0);box(6,.1,18,0xdfe3ea,0,2.8,0);
+box(.1,2.8,18,0xb8c2d0,-3,1.4,0);box(.1,2.8,18,0xb8c2d0,3,1.4,0);
+box(6,2.8,.1,0x8a94a3,0,1.4,-9);box(6,2.8,.1,0x8a94a3,0,1.4,9);
+box(.05,.8,16,0x6fa8ff,-2.93,1.7,0);box(.05,.8,16,0x6fa8ff,2.93,1.7,0);
+box(.06,2.8,.06,0xc0c8d4,0,1.4,-4);box(.06,2.8,.06,0xc0c8d4,0,1.4,4);
+
+function person(c){
+  const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:c}),sk=new THREE.MeshLambertMaterial({color:0xf0c8a0});
+  const a=(p,w,h,d,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);p.add(o);return o};
+  a(g,.5,.6,.3,0,.85,-.1);
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(.17,12,12),sk);hd.position.set(0,1.3,-.1);g.add(hd);
+  const leg=x=>{const l=new THREE.Group();l.position.x=x;a(l,.17,.14,.5,0,.55,.2);a(l,.15,.5,.14,0,.27,.45);g.add(l);return l};
+  g.L=leg(-.12);g.R=leg(.12);return g;
+}
+const setSpread=(g,s)=>{g.L.position.x=-.12-s*.35;g.R.position.x=.12+s*.35;g.L.rotation.y=-s*.4;g.R.rotation.y=s*.4};
+
+const seats=[];
+[-1,1].forEach(s=>[-6,-2,2,6].forEach(z=>{
+  const pink=(s<0&&z==6)||(s>0&&z==-6),col=pink?0xff8fb1:0x2f6fdd;
+  box(.8,.45,1.4,col,s*2.6,.25,z);box(.15,.7,1.4,col,s*2.95,.8,z);
+  const n=person(pick([0x6c757d,0x868e96,0x495057,0x7d8597]));
+  n.position.set(s*2.5,0,z);n.rotation.y=-s*Math.PI/2;sc.add(n);
+  seats.push({x:s*2.5,z,s,pink,npc:n,v:null});
+}));
+
+/* ---------- 게임 상태 ---------- */
+let S={run:false,list:[],mini:null,dance:0,yaw:0},mx=innerWidth/2,last=0,bnT;
+const keys={};
+
+function say(t,ms=2200){const b=$('bn');b.textContent=t;b.hidden=false;clearTimeout(bnT);bnT=setTimeout(()=>b.hidden=true,ms)}
+function scr(h){$('scr').hidden=false;$('scr').innerHTML='<div>'+h+'</div>'}
+function hud(){
+  const p=Math.min(100,S.stress);
+  $('sb').style.width=p+'%';$('sb').style.background=`hsl(${120-p*1.2} 80% 55%)`;
+  $('sv').textContent=Math.round(p)+'%';
+  $('tm').textContent='⏱ '+Math.max(0,Math.ceil(S.t))+'초';
+  $('dn').textContent='퇴치 '+S.done+' / '+S.total;
+}
+function title(){
+  S.run=false;$('hud').hidden=true;
+  scr('<h1>🚇 지하철 빌런 퇴치</h1><p>프로토타입 · 4호선 한대앞 출발</p>'+
+  '<p style="font-size:14px;opacity:.8">마우스를 화면 좌우 끝으로 옮기면 고개가 돌아갑니다 (← → / Q E 키도 가능)<br>빌런 위에 뜬 아이콘을 클릭하면 퇴치 시작 · ESC로 취소</p>'+
+  Object.keys(MODES).map(k=>{const m=MODES[k];return `<button onclick="start('${k}')">${m.n}<small>${m.time}초 · 빌런 ${m.total}명 · 동시 ${m.sim}명</small></button>`}).join('')+
+  '<button disabled>챌린지<small>준비 중</small></button>');
+}
+function start(k){
+  const M=MODES[k];
+  Object.assign(S,{k,m:M,run:true,t:M.time,stress:0,spawned:0,done:0,cd:2,list:[],mini:null,dance:0,danced:false});
+  seats.forEach(s=>{s.v=null;s.npc.visible=Math.random()<.6});
+  $('mark').innerHTML='';$('tg').innerHTML='';$('mini').hidden=true;$('mark').hidden=false;
+  $('scr').hidden=true;$('hud').hidden=false;beep(440,.1);hud();
+}
+function finish(ok,msg){
+  S.run=false;endMini();
+  S.list.forEach(v=>{sc.remove(v.g);v.el.remove();v.seat.v=null});S.list=[];
+  pl.color.set(0xffffff);pl.intensity=.6;S.dance=0;
+  $('hud').hidden=true;$('bn').hidden=true;
+  beep(ok?880:150,.4,ok?'triangle':'sawtooth');
+  scr(`<h1>${ok?'🎉 클리어!':msg}</h1><p>${S.m.n} 모드 · 퇴치 ${S.done} / ${S.total}${ok?' · 남은 시간 '+Math.ceil(S.t)+'초':''}</p>`+
+  `<button onclick="start('${S.k}')">다시 하기</button><button onclick="title()">타이틀로</button>`);
+}
+
+/* ---------- 빌런 ---------- */
+function spawn(){
+  const type=pick(['leg','call','prio']),free=seats.filter(s=>!s.v),pk=type=='prio'?free.filter(s=>s.pink):[];
+  const seat=pick(pk.length?pk:free),col={leg:0xff9f43,call:0x4dabf7,prio:0xb197fc}[type];
+  const g=person(col);g.position.set(seat.x,0,seat.z);g.rotation.y=-seat.s*Math.PI/2;sc.add(g);
+  if(type=='leg')setSpread(g,.9);
+  seat.npc.visible=false;
+  const el=document.createElement('div');el.className='mk';el.textContent=TYPES[type].e;
+  const v={type,seat,g,el,pos:new THREE.Vector3(seat.x,1.7,seat.z)};
+  el.onclick=()=>startMini(v);$('mark').append(el);
+  seat.v=v;S.list.push(v);S.spawned++;
+  beep(300,.15,'sawtooth');say(TYPES[type].n+' 등장!');
+}
+function dance(){S.dance=10;say('💃 댄스 빌런 등장! 열차가 댄스 파티로!',10000);beep(700,.3,'triangle')}
+
+/* ---------- 퇴치 미니게임 ---------- */
+function startMini(v){
+  if(S.mini||!S.run||S.dance>0)return;
+  const m=S.mini={v},mb=$('mb');
+  $('mark').hidden=true;$('mini').hidden=false;$('mt').textContent=TYPES[v.type].n+' 퇴치!';
+  if(v.type=='leg'){
+    m.val=40;$('mp').textContent='스페이스바를 연타해서 다리를 모으세요!';
+    mb.innerHTML='<div class="bar" style="height:22px"><i id="lb" style="display:block;height:100%;background:var(--ok)"></i></div>';
+    m.step=dt=>{m.val=Math.max(0,m.val-dt*20);$('lb').style.width=m.val+'%';setSpread(v.g,1-m.val/100);if(m.val>=100)win()};
+    m.key=e=>{if(e.code=='Space'){m.val+=6;beep(300+m.val*4,.04)}};
+  }else if(v.type=='call'){
+    const N=5;m.n=0;$('mp').textContent='깃털로 간지럽히세요! 나타나는 🪶를 클릭';mb.textContent='0 / '+N;
+    const put=()=>{
+      const f=document.createElement('div');f.className='ft';f.textContent='🪶';
+      f.style.left=rnd(10,90)+'%';f.style.top=rnd(22,58)+'%';
+      f.onclick=()=>{f.remove();m.n++;beep(600+m.n*80,.06);mb.textContent=m.n+' / '+N;m.n>=N?win():put()};
+      $('tg').append(f);
+    };
+    put();m.step=()=>{};
+  }else{
+    const L=Math.random()<.5?4:5;m.keys=Array.from({length:L},()=>pick('QWERASDFZXCV'.split('')));m.i=0;
+    $('mp').textContent='표시된 키를 순서대로 누르세요 (틀리면 처음부터)';
+    const draw=()=>{mb.innerHTML='<div class="big">'+m.keys.map((k,j)=>j<m.i?'<u>'+k+'</u>':k).join(' ')+'</div>'};draw();
+    m.step=()=>{};
+    m.key=e=>{
+      if(e.key.length!=1)return;
+      if(e.key.toUpperCase()==m.keys[m.i]){m.i++;beep(500+m.i*100,.05);if(m.i>=L)win();else draw()}
+      else{m.i=0;beep(140,.12,'sawtooth');draw()}
+    };
+  }
+}
+function endMini(){S.mini=null;$('mini').hidden=true;$('mark').hidden=false;$('tg').innerHTML=''}
+function win(){
+  const v=S.mini.v;endMini();
+  S.list=S.list.filter(x=>x!==v);v.seat.v=null;sc.remove(v.g);v.el.remove();
+  S.done++;S.stress=Math.max(0,S.stress-6);beep(880,.2,'triangle');say('퇴치 성공! 스트레스 -6',1500);hud();
+  if(S.done>=S.total)finish(true);
+}
+
+/* ---------- 매 프레임 ---------- */
+function tick(dt){
+  const M=S.m;
+  if(S.dance>0){
+    S.dance-=dt;
+    if(S.dance<=0){S.stress=0;pl.color.set(0xffffff);pl.intensity=.6;say('스트레스 0! 상쾌하다 😌',2500);hud()}
+    return;
+  }
+  S.t-=dt;if(S.t<=0){hud();return finish(false,'⏰ 시간 초과')}
+  S.stress+=M.rate*S.list.length*dt;
+  if(S.stress>=100){S.stress=100;hud();return finish(false,'😵 스트레스 한계! 혼절했습니다')}
+  S.cd-=dt;
+  if(S.cd<=0&&S.list.length<M.sim&&S.spawned<M.total){
+    if(!S.list.length&&!S.danced&&Math.random()<.12){S.danced=true;dance()}else spawn();
+    S.cd=rnd(1.2,3);
+  }
+  if(S.mini)S.mini.step(dt);
+  hud();
+}
+function loop(t){
+  requestAnimationFrame(loop);
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(S.run){
+    tick(dt);
+    if(S.run&&!S.mini){
+      const x=mx/innerWidth;let r=0;
+      if(x<.15)r=(.15-x)/.15;else if(x>.85)r=-(x-.85)/.15;
+      if(keys.ArrowLeft||keys.KeyQ)r=1;if(keys.ArrowRight||keys.KeyE)r=-1;
+      S.yaw+=r*1.9*dt;
+    }
+  }else S.yaw=t/9000;
+  cam.rotation.y=S.yaw;
+  const d=S.run&&S.dance>0;
+  if(d){pl.color.setHSL((t/600)%1,1,.6);pl.intensity=1.5}
+  cam.position.y=1.45+(d?Math.sin(t/110)*.05:0);cam.rotation.z=d?Math.sin(t/220)*.04:0;
+  seats.forEach((s,i)=>s.npc.position.y=d?Math.abs(Math.sin(t/120+i))*.15:0);
+  let l=0,r=0;
+  S.list.forEach(v=>{
+    const p=v.pos.clone().project(cam);
+    if(p.z<1&&Math.abs(p.x)<.95&&Math.abs(p.y)<.95){
+      v.el.style.display='';v.el.style.left=(p.x*.5+.5)*innerWidth+'px';v.el.style.top=(-p.y*.5+.5)*innerHeight+'px';
+    }else{
+      v.el.style.display='none';
+      wrap(Math.atan2(-v.pos.x,-v.pos.z)-S.yaw)>0?l=1:r=1;
+    }
+  });
+  $('aL').hidden=!l||!!S.mini;$('aR').hidden=!r||!!S.mini;
+  R.render(sc,cam);
+}
+
+/* ---------- 입력 ---------- */
+addEventListener('pointermove',e=>mx=e.clientX);
+addEventListener('keydown',e=>{
+  if(e.code=='Space'||e.code.startsWith('Arrow'))e.preventDefault();
+  keys[e.code]=true;
+  if(!S.run)return;
+  if(e.code=='Escape'&&S.mini){endMini();return}
+  if(!e.repeat&&S.mini&&S.mini.key)S.mini.key(e);
+});
+addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+
+title();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
