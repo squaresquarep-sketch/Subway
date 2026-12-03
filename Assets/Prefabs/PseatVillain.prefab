@@ -795,6 +795,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1697707522423061015}
+  - component: {fileID: 9065711971490566719}
   m_Layer: 0
   m_Name: PseatVillain
   m_TagString: Untagged
@@ -826,6 +827,46 @@ Transform:
   - {fileID: 6263498571133886972}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9065711971490566719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4608049718428986523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 788e60a4044451d43bb4829ef33f41f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VillainLooks
+  faceRenderer: {fileID: 80386499192810753}
+  upclothRenderer:
+  - {fileID: 6309137520319009462}
+  - {fileID: 1218266246097374}
+  - {fileID: 5312079728100864676}
+  - {fileID: 1778067372277908372}
+  - {fileID: 5944503339901014072}
+  pantsRenderer:
+  - {fileID: 6894841155650340192}
+  - {fileID: 8003744136318130814}
+  - {fileID: 228228209832724203}
+  - {fileID: 1261912161801761899}
+  faceMaterial:
+  - {fileID: 2100000, guid: 9979f7d4cc3b5f840bc2b3041822623a, type: 2}
+  - {fileID: 2100000, guid: 6cd28d09f4d523340a9527005c0aa56c, type: 2}
+  - {fileID: 2100000, guid: 16468b850f4de8b41b173c3b5cd51401, type: 2}
+  - {fileID: 2100000, guid: e2c34182dad0ce641bea7ae627fd88b0, type: 2}
+  - {fileID: 2100000, guid: 3d020ce517447a344a6481b51213f2b3, type: 2}
+  - {fileID: 2100000, guid: e92e1af253419c84ebeb893c80ccf609, type: 2}
+  clothMaterial:
+  - {fileID: 2100000, guid: af7a145321f72fe4b9633cb7f2b30fb3, type: 2}
+  - {fileID: 2100000, guid: 8be689318da38c54da1195f15a2bb432, type: 2}
+  - {fileID: 2100000, guid: 1a780ec1c7a33de42a4813c2fb551f47, type: 2}
+  - {fileID: 2100000, guid: ed3f81cb88ddaae4db3428e44661969b, type: 2}
+  - {fileID: 2100000, guid: 5a5c48dc0bac86f4eadb971bf791227b, type: 2}
+  - {fileID: 2100000, guid: ef4f3fd5cb61da64db9ad334923c59d5, type: 2}
+  - {fileID: 2100000, guid: c74e5071a1a97594babd9c2d351730d4, type: 2}
+  - {fileID: 2100000, guid: 943bee49cbb4d2a49abd7a04beac143d, type: 2}
 --- !u!1 &5215553882487260846
 GameObject:
   m_ObjectHideFlags: 0
