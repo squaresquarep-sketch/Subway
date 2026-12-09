@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 1745422137759170537}
   serializedVersion: 2
   m_LocalRotation: {x: -0.34147, y: -0.019390073, z: -0.053273797, w: 0.9381813}
-  m_LocalPosition: {x: -3.869, y: 0.172, z: 0.332}
+  m_LocalPosition: {x: 0.23199987, y: 0.096, z: 0.065999985}
   m_LocalScale: {x: 0.08, y: 0.25, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -108,7 +108,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -140,7 +140,7 @@ Transform:
   m_GameObject: {fileID: 2343190914211271435}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.1, y: 0.762, z: 0.28299}
+  m_LocalPosition: {x: 0.0009999275, y: 0.686, z: 0.016990006}
   m_LocalScale: {x: 0.31145644, y: 0.31145644, z: 0.31145644}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -220,7 +220,7 @@ SphereCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
@@ -233,7 +233,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4974814029286255508}
+  - component: {fileID: 3630257738473130780}
   - component: {fileID: 637597395792291156}
+  - component: {fileID: 1833256235962891071}
   m_Layer: 0
   m_Name: CallVillain
   m_TagString: Untagged
@@ -250,21 +252,37 @@ Transform:
   m_GameObject: {fileID: 2685736771314969669}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.47, y: 0, z: -0.30199993}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3688997696712707621}
   - {fileID: 5344332178963719825}
   - {fileID: 6058086259843286294}
   - {fileID: 7044079724580784526}
   - {fileID: 5173490949940161466}
-  - {fileID: 7215752707343794793}
+  - {fileID: 3688997696712707621}
   - {fileID: 677264876441628636}
+  - {fileID: 7215752707343794793}
   - {fileID: 2690514485506155361}
   - {fileID: 4030665318686276915}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3630257738473130780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2685736771314969669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76be4de1b3f5249479ca6447503257eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VillainCommon
+  type: 0
+  failStress: 15
+  winStress: 10
+  villainWait: 7
 --- !u!114 &637597395792291156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -305,6 +323,21 @@ MonoBehaviour:
   - {fileID: 2100000, guid: ef4f3fd5cb61da64db9ad334923c59d5, type: 2}
   - {fileID: 2100000, guid: c74e5071a1a97594babd9c2d351730d4, type: 2}
   - {fileID: 2100000, guid: 943bee49cbb4d2a49abd7a04beac143d, type: 2}
+--- !u!114 &1833256235962891071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2685736771314969669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b04b185569601124597e5a6c23344067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CallVillain
+  phone: {fileID: 8632156257913291289}
+  callAudio: {fileID: 0}
+  maxClicks: 3
 --- !u!1 &3473732062298476751
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,7 +366,7 @@ Transform:
   m_GameObject: {fileID: 3473732062298476751}
   serializedVersion: 2
   m_LocalRotation: {x: -0.77699363, y: -0.018368306, z: -0.11882986, w: 0.6179183}
-  m_LocalPosition: {x: -4.349, y: 0.513, z: 0.383}
+  m_LocalPosition: {x: -0.24800014, y: 0.437, z: 0.116999984}
   m_LocalScale: {x: 0.08, y: 0.3, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -413,7 +446,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -525,7 +558,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -557,7 +590,7 @@ Transform:
   m_GameObject: {fileID: 4391408583551248739}
   serializedVersion: 2
   m_LocalRotation: {x: -0.034851756, y: 0.0018265011, z: 0.052304015, w: 0.9980212}
-  m_LocalPosition: {x: -3.87, y: 0.406, z: 0.246}
+  m_LocalPosition: {x: 0.23099995, y: 0.32999998, z: -0.019999996}
   m_LocalScale: {x: 0.08, y: 0.3, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -637,7 +670,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -669,7 +702,7 @@ Transform:
   m_GameObject: {fileID: 4518868648704059892}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -4.23551, y: 0.056, z: 0.37599}
+  m_LocalPosition: {x: -0.13451004, y: -0.020000003, z: 0.10999}
   m_LocalScale: {x: 0.1, y: 0.5, z: 0.10000001}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -750,7 +783,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -782,7 +815,7 @@ Transform:
   m_GameObject: {fileID: 4590006300577538270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.099, y: 0.343, z: 0.259}
+  m_LocalPosition: {x: 0.002, y: 0.267, z: -0.007}
   m_LocalScale: {x: 0.35183853, y: 0.49662936, z: 0.26324555}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -862,7 +895,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -974,7 +1007,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -1006,7 +1039,7 @@ Transform:
   m_GameObject: {fileID: 6474666940721945890}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -3.962, y: 0.056, z: 0.37599}
+  m_LocalPosition: {x: 0.13899994, y: -0.020000003, z: 0.10999}
   m_LocalScale: {x: 0.1, y: 0.5, z: 0.10000001}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1087,7 +1120,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -1105,7 +1138,7 @@ GameObject:
   - component: {fileID: 4800056087818132572}
   m_Layer: 0
   m_Name: arm_L (2)
-  m_TagString: Untagged
+  m_TagString: CallTarget
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1119,7 +1152,7 @@ Transform:
   m_GameObject: {fileID: 8354641131646497606}
   serializedVersion: 2
   m_LocalRotation: {x: -0.28723824, y: -0.07723564, z: -0.18230972, w: 0.9371724}
-  m_LocalPosition: {x: -4.323, y: 0.642, z: 0.439}
+  m_LocalPosition: {x: -0.22200012, y: 0.566, z: 0.17300001}
   m_LocalScale: {x: 0.08, y: 0.25, z: 0.08}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1201,7 +1234,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 2, y: 1, z: 2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8632156257913291289
 GameObject:
@@ -1217,7 +1250,7 @@ GameObject:
   - component: {fileID: 2229386833324024981}
   m_Layer: 0
   m_Name: Phone
-  m_TagString: Untagged
+  m_TagString: CallTarget
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1231,8 +1264,8 @@ Transform:
   m_GameObject: {fileID: 8632156257913291289}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5750344, y: -0.2385627, z: 0.43845856, w: 0.648211}
-  m_LocalPosition: {x: -4.246, y: 0.749, z: 0.35}
-  m_LocalScale: {x: 0.10839922, y: -0.01591182, z: 0.19374603}
+  m_LocalPosition: {x: -0.14499998, y: 0.6730001, z: 0.08399999}
+  m_LocalScale: {x: 0.10839921, y: -0.015911818, z: 0.19374605}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4974814029286255508}
@@ -1313,5 +1346,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 2, y: 1.5, z: 1.5}
   m_Center: {x: 0, y: 0, z: 0}
