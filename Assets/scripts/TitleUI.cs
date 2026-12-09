@@ -16,8 +16,10 @@ public class TitleUI : MonoBehaviour
         float bestTime = PlayerPrefs.GetFloat("BestTime", 0f);
         int bestKill = PlayerPrefs.GetInt("Bestkills", 0);
 
+        int minutes = Mathf.FloorToInt(bestTime / 60f);
+        int secomnds = Mathf.FloorToInt(bestTime % 60f);
 
-        bestText.text = "최대 생존 시간 : " +Mathf.FloorToInt(bestTime) + "\n" + "최대 빌런 퇴치 수 : " + bestKill;
+        bestText.text = "최대 생존 시간 : " +minutes + "분 "+secomnds+"초" + "\n" + "최대 빌런 퇴치 수 : " + bestKill;
     }
 
     public void ClickStart()
