@@ -6,6 +6,7 @@ public class TitleUI : MonoBehaviour
 {
     public TMP_Text bestText;
     public string gameSceneName = "Run";
+    public string gameSceneName1 = "Tutorial";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -24,4 +25,18 @@ public class TitleUI : MonoBehaviour
         SceneManager.LoadScene(gameSceneName);
     }
 
+    public void ClickTutorial()
+    {
+        SceneManager.LoadScene(gameSceneName1);
+    }
+
+    //게임 아예 종료하기
+    public void ClickQuit()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false; // 에디터 플레이 모드 종료
+#else
+        Application.Quit(); // 실제 빌드(.exe) 게임 종료
+#endif
+    }
 }

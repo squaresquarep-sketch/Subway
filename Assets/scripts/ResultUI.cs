@@ -24,7 +24,7 @@ public class ResultUI : MonoBehaviour
         int secomnds = Mathf.FloorToInt(survivalTime % 60f);
 
 
-        timeText.text = "버틴 시간 : "+minutes + " : " + secomnds;
+        timeText.text = "버틴 시간 : "+minutes + "분 " + secomnds+"초";
         callVillainText.text = "큰소리 통화 빌런 : " + callCount+"명";
         legVillainText.text = "쩍벌 빌런 : " + legCount + "명";
         pSeatVillainText.text = "임산부석 빌런 : " + pSeatCount + "명";
