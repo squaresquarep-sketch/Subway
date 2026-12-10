@@ -14,7 +14,7 @@ public class TitleUI : MonoBehaviour
         Cursor.visible = true;
 
         float bestTime = PlayerPrefs.GetFloat("BestTime", 0f);
-        int bestKill = PlayerPrefs.GetInt("Bestkills", 0);
+        int bestKill = PlayerPrefs.GetInt("BestKills", 0);
 
         //시간 바꾸는 것 AI에게 질문함
         int minutes = Mathf.FloorToInt(bestTime / 60f); //초로만 표시되는 걸 분, 초 형태로 바꿈

@@ -21,7 +21,7 @@ public class Spawner : MonoBehaviour
     public float villainRespawn = 3f;
 
     public int startVillainCount = 2;
-    public int maxVillainCount = 7; //최대로 스폰 가능한 빌런 수
+    public int maxVillainCount = 11; //최대로 스폰 가능한 빌런 수
     public float increaseInterval = 20f; //빌런 수가 1명씩 늘어나는 시간
     public float pVillainCheckT = 15f; //임산부석 빌런 등장 체크 시간
 
