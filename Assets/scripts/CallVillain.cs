@@ -5,7 +5,7 @@ using Unity.Burst.Intrinsics;
 public class CallVillain : MonoBehaviour
 {
     public GameObject phone;
-    public AudioSource callAudio;
+    public AudioSource callAudio; //소리 일단 코드 넣음
     public int maxClicks = 3;
 
     private int currentClicks = 0;

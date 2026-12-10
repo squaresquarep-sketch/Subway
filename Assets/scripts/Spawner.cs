@@ -27,10 +27,14 @@ public class Spawner : MonoBehaviour
 
 
     private int targetingVillain;
+
+    //AI에게 질문해 작성한 부분임
     private List<Transform> villains = new List<Transform>(); //현재 빌런이 차지한 좌석
     // 1. 기존 private List<GameObject> NPC = new List<GameObject>(); 지우고 아래로 교체
     private Dictionary<Transform, GameObject> npcBySeat = new Dictionary<Transform, GameObject>(); //현재 npc 오브젝트 목록
     private List<Transform> gotPSeats = new List<Transform>(); //차지된 임산부석
+    //
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -66,7 +70,7 @@ public class Spawner : MonoBehaviour
         }
     }
 
-    // 2. RespawnNPC() 교체
+    // 2. RespawnNPC() AI에게 질문함
     void RespawnNPC()
     {
         foreach (var npc in npcBySeat.Values)
@@ -107,6 +111,7 @@ public class Spawner : MonoBehaviour
     void SpawnVillain(bool isPregnantSeat)
     {
         if (isPregnantSeat)
+            //AI에게 질문한 것 기반으로 적성함
         {
             List<Transform> freePSeats = new List<Transform>(pseats);
             foreach (Transform got in gotPSeats) freePSeats.Remove(got);
@@ -122,6 +127,7 @@ public class Spawner : MonoBehaviour
         }
         else
         {
+            //위에서 작성한 if문을 참고해 스스로 작성해봄
             List<Transform> freeSeats = new List<Transform>(seats);
             foreach (Transform got in villains) freeSeats.Remove(got);
             if (freeSeats.Count ==0) return;

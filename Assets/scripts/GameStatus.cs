@@ -43,7 +43,7 @@ public class GameStatus : MonoBehaviour
 
     public void KillCount(VillainCommon.villainType type) 
     {
-        switch (type)
+        switch (type) //빌런별 퇴치 수 올리기
         {
             case VillainCommon.villainType.call:
                 callVillainCount++;
@@ -61,7 +61,7 @@ public class GameStatus : MonoBehaviour
         if (isGameOver) return;
         isGameOver = true;
 
-        // 0.5초 대기하는 동안 화면에 100 / 100이 확실히 보이도록 강제 갱신
+        // 0.5초 대기하는 동안 화면에 100 / 100이 확실히 보이도록 강제 갱신하기 AI에게 질문함
         if (stressText != null && Stress.instance != null)
         {
             stressText.text = "Stress : " + Mathf.RoundToInt(Stress.instance.maxStress) + " / " + Mathf.RoundToInt(Stress.instance.maxStress);
@@ -72,10 +72,13 @@ public class GameStatus : MonoBehaviour
 
     IEnumerator EndGameDelay()
     {
-        yield return new WaitForSeconds(0.8f); // 0.8초 동안 꽉 찬 게이지 보여주기
+        // 0.8초 동안 꽉 찬 게이지 보여주기 AI에게 질문함
+        yield return new WaitForSeconds(0.8f); 
 
+        //커서 제한 풀리고 보이기 AI에게 질문함
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
 
         int total = callVillainCount + legVillainCount + pSeatVillainCount;
         PlayerPrefs.SetFloat("Total", total);

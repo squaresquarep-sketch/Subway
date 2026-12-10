@@ -24,7 +24,7 @@ public class VillainCommon : MonoBehaviour
     {
         Invoke(nameof(Fail), villainWait);
 
-        switch (type)
+        switch (type)  //빌런별로 스트레스 지수 다르게 변함
         {
             case villainType.call:
                 failStress = 15f;
@@ -41,18 +41,21 @@ public class VillainCommon : MonoBehaviour
         }
     }
 
-    public void Setup(Spawner spawnerRef, Transform seat, bool pSeat)
+    //ai가 알려준 부분
+    public void Setup(Spawner spawnerRef, Transform seat, bool pSeat) //앉은 자리가 임산부석인지, 좌석 위치가 어딘지, 소환한 스포너가 누군지
     {
         spawner = spawnerRef;
         mySeat = seat;
         ispSeat = pSeat;
     }
-    public void Interact()
+    //
+
+    public void Interact()  //빌런 공격
     {
         if (isFinished) return;
         isFinished = true;
 
-        if (GameStatus.Instance != null)
+        if (GameStatus.Instance != null) //gmaestatus 코드에서 killcount쓰기
             GameStatus.Instance.KillCount(type);
 
         if (Stress.instance != null)
@@ -64,7 +67,7 @@ public class VillainCommon : MonoBehaviour
         }
         Destroy(gameObject);
     }
-    public void Fail()
+    public void Fail() //퇴치 실패함
     {
         if (isFinished) return;
         isFinished = true;
@@ -77,12 +80,5 @@ public class VillainCommon : MonoBehaviour
             spawner.VillainDead(mySeat, ispSeat);
         }
         Destroy(gameObject);
-    }
-   
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

@@ -23,7 +23,7 @@ public class PlayerHead : MonoBehaviour
         CheckInteraction();
     }
 
-    void CameraControl()
+    void CameraControl() //머리 회전하기
     {
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
@@ -38,7 +38,7 @@ public class PlayerHead : MonoBehaviour
 
     void CheckInteraction()
     {
-        Ray ray = new Ray(playerCamera.position, playerCamera.forward);
+        Ray ray = new Ray(playerCamera.position, playerCamera.forward); //Raycast 씀
         RaycastHit hit;
 
         if (Physics.Raycast(ray, out hit, Distance))
@@ -46,7 +46,8 @@ public class PlayerHead : MonoBehaviour
             VillainCommon villain = hit.collider.GetComponentInParent<VillainCommon>();
             if (villain == null) return;
             
-            if (villain.type == VillainCommon.villainType.leg)
+            //빌런별 처리 방법 Ai에게 질문함
+            if (villain.type == VillainCommon.villainType.leg) //쩍벌 빌런일 때
             {
                 if (Input.GetKeyDown(KeyCode.Space))
                 {
@@ -54,7 +55,7 @@ public class PlayerHead : MonoBehaviour
                     if (legVillain != null) legVillain.Attack();
                 }
             }
-            else if (villain.type == VillainCommon.villainType.call)
+            else if (villain.type == VillainCommon.villainType.call) //통화 빌런일 때
             {
                 if (hit.collider.CompareTag("CallTarget") && Input.GetMouseButtonDown(0)){
                     CallVillain callVillain = villain.GetComponent<CallVillain>();
@@ -62,7 +63,7 @@ public class PlayerHead : MonoBehaviour
                 }
                 
             }
-            else if (villain.type == VillainCommon.villainType.pregS)
+            else if (villain.type == VillainCommon.villainType.pregS) //임산부석 빌런일 때
             {
                 if (Input.GetMouseButtonDown(0))
                 {

@@ -36,6 +36,8 @@ public class LegVilllain : MonoBehaviour
         }
     }
     // Update is called once per frame
+
+    //코드 작성 후 잘못된 부분 없는지 AI에게 확인받음
     void Update()
     {
         if (isDefeated || leg == null || leg.Length < 2) return;
@@ -46,6 +48,7 @@ public class LegVilllain : MonoBehaviour
         UpdateLeg();
     }
 
+    //다리 각도 계산 AI에게 질문함
     void UpdateLeg()
     {
         float ratio = currentAngle / 100f; //0~100을 0.0~1.0 비율로 변환해줌
